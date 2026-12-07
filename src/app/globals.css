@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* Tokens extraídos do projeto Veritas no Framer */
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --gold-100: #d6bc97;
+  --gold-200: #4c4136;
+  --blue-200: #1b2942;
+  --blue-100: #2a3a57;
+  --blue-50: #435678;
+  --blue-200-80: rgba(28, 37, 50, 0.8);
+  --blue-100-80: rgba(27, 41, 66, 0.8);
+  --blue-100-70: rgba(27, 41, 66, 0.7);
+  --grey-150: #595959;
+  --grey-100: #999999;
+  --grey-50: #ededed;
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-50: rgba(255, 255, 255, 0.5);
+  --red: #ff2244;
+}
+
+@theme inline {
+  --color-white: var(--white);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-blue-200: var(--blue-200);
+  --color-blue-100: var(--blue-100);
+  --color-blue-50: var(--blue-50);
+  --color-grey-150: var(--grey-150);
+  --color-grey-100: var(--grey-100);
+  --color-grey-50: var(--grey-50);
+  --color-blue-200-80: var(--blue-200-80);
+  --color-blue-100-80: var(--blue-100-80);
+  --color-blue-100-70: var(--blue-100-70);
+  --color-white-80: var(--white-80);
+  --color-white-50: var(--white-50);
+  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white);
+  color: var(--blue-200);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 300;
+  font-variation-settings: "opsz" 32; /* Inter Display */
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gold-100);
+  color: var(--gold-200);
+}
+
+/* ---------- Estilos de texto (Framer text styles) ---------- */
+.h1 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.1em;
+  text-transform: capitalize;
+}
+.h1-70 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.2em;
+  text-transform: capitalize;
+}
+.h2 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.4em;
+  text-transform: capitalize;
+}
+.h3-serif {
+  font-family: var(--font-playfair), serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.1em;
+  text-transform: capitalize;
+}
+.text-l,
+.text-l-bold {
+  font-size: 18px;
+  line-height: 1.6em;
+}
+.text-l-bold {
+  font-weight: 500;
+}
+.text-m,
+.text-m-nowrap,
+.text-m-bold,
+.text-m-article {
+  font-size: 16px;
+  line-height: 1.6em;
+}
+.text-m-bold {
+  font-weight: 500;
+}
+.text-m-article {
+  line-height: 2em;
+}
+.text-s {
+  font-size: 14px;
+  line-height: 1.4em;
+}
+.nav-text {
+  font-size: 18px;
+  line-height: 1.6em;
+  font-weight: 500;
+}
+.logo-text {
+  font-family: var(--font-playfair), serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.1em;
+  text-transform: capitalize;
+}
+
+@media (min-width: 810px) {
+  .h1 { font-size: 56px; }
+  .h1-70 { font-size: 56px; }
+  .h2 { font-size: 50px; }
+  .text-l, .text-l-bold { font-size: 22px; }
+  .text-m, .text-m-nowrap, .text-m-bold, .text-m-article { font-size: 18px; }
+  .logo-text { font-size: 26px; }
+}
+@media (min-width: 1200px) {
+  .h1 { font-size: 70px; }
+  .h1-70 { font-size: 70px; }
+  .logo-text { font-size: 30px; }
+}
+@media (min-width: 1400px) {
+  .h1 { font-size: 96px; }
+}
+
+/* Contêiner padrão das seções */
+.section-container {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1400px;
+  padding: 60px 20px;
+}
+@media (min-width: 810px) {
+  .section-container { padding: 120px 40px; }
+}
+@media (min-width: 1200px) {
+  .section-container { padding: 140px 60px; }
+}
+
+/* Ocultar barras de rolagem */
+.no-scrollbar { scrollbar-width: none; }
+
+/* Animações de entrada */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
